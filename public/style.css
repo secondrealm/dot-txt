@@ -1,0 +1,88 @@
+* { box-sizing: border-box }
+body {
+  --paper: #f8f9f7;
+  --check: #288546;
+  --ink: #414542;
+  --muted: #606660;
+  --line: #d2d5d1;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  body { --paper: #191919; --check: #78bd8b; --ink: #eee; --muted: #aaa; --line: #434343 }
+}
+header {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  height: 73px;
+  flex-shrink: 0;
+  padding-left: 18px;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+h1 { font-size: 20px; font-weight: 400; margin: 0 }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round }
+#status { color: var(--check); width: fit-content }
+#status:not([data-state=error]) span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#status:not([data-state=saved]) svg { visibility: hidden }
+#status[data-state=error] { font-size: 14px; color: var(--ink) }
+#status[data-state=error] svg { display: none }
+header:has([data-state=error]) { height: auto; min-height: 73px; grid-template-rows: 62px auto }
+#status[data-state=error] { grid-column: 1/-1; grid-row: 2; padding: 0 18px 12px 0 }
+h1 { grid-column: 2 }
+button {
+  border: none;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  padding: 10px;
+  min-height: 44px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: color-mix(in srgb, currentColor 7%, transparent) }
+#folder { justify-self: end; color: var(--muted); padding: 10px 9px }
+textarea {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 20px 20px 48px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: inherit;
+  color: inherit;
+  font: 19px/1.54 Arial, sans-serif;
+}
+#panel, dialog {
+  width: min(330px, 92vw);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 16px;
+  box-shadow: 0 6px 30px #0001;
+}
+#panel { inset: 64px 12px auto auto; margin: 0; padding: 8px; max-height: calc(100dvh - 66px) }
+#panel button { display: block; text-align: left; width: 100% }
+#panel p { font-size: 14px; margin: 10px }
+p { line-height: 1.5; color: var(--muted) }
+dialog { width: min(440px, 94vw); padding: 24px; overflow-wrap: anywhere }
+dialog::backdrop { background: #0004 }
+h2 { font-size: 18px; margin: 0 }
+form { display: flex; justify-content: flex-end; flex-wrap: wrap }
+#replace { background: var(--ink); color: var(--paper) }

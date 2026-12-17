@@ -1,0 +1,12 @@
+{
+  "name": "dot-txt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
