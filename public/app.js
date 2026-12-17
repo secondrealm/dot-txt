@@ -1,5 +1,6 @@
 import { load, save, Conflict } from './store.js'
 
+const editorTitle = document.title
 const byId = id => document.getElementById(id)
 const editor = byId('editor')
 const status = byId('status')
@@ -206,7 +207,7 @@ function showPage() {
   setMenu(false)
   byId('document-header').hidden = editor.hidden = about
   byId('about').hidden = !about
-  document.title = about ? 'About dotTXT' : 'dotTXT'
+  document.title = about ? 'About dotTXT' : editorTitle
   if (about) {
     byId('about').scrollTop = 0
     byId('about-title').focus({ preventScroll: true })

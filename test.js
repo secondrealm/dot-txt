@@ -39,7 +39,7 @@ test('local document', async t => {
   await ready(page)
   assert.equal(await page.evaluate(() => document.activeElement.id), 'editor')
   await t.test('brand, local save indicator and file extensions', async () => {
-    assert.equal(await page.title(), 'dotTXT')
+    assert.equal(await page.title(), 'dotTXT | the dead-simple text editor')
     assert.equal(await page.textContent('h1'), 'dotTXT')
     assert.ok(await page.isVisible('#notepad'))
     assert.equal((await page.textContent('#install')).trim(), 'Install dotTXT')
@@ -193,12 +193,14 @@ delete this and make it yours.
     }
     await page.getByRole('link', {name: 'Back to document'}).click()
     await ready(page)
+    assert.equal(await page.title(), 'dotTXT | the dead-simple text editor')
     assert.equal(await value(), before)
     await page.goBack()
     await page.reload()
     await page.waitForSelector('#about-title')
     await page.getByRole('link', {name: 'Back to document'}).click()
     await ready(page)
+    assert.equal(await page.title(), 'dotTXT | the dead-simple text editor')
     assert.equal(await value(), before)
   })
   await context.setOffline(false)
