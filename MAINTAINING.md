@@ -22,5 +22,5 @@ The host receives requests for static files and updates. The app uses no analyti
 ## Test and deploy
 
 1. Follow the [local setup](README.md#run-locally) and run `npm test`. Playwright uses a temporary Chrome profile and a separate port. Tests cover offline restarts, editing, file transfers, conflicting tabs, responsive layouts, themes, installation, and launch.
-2. Keep the repository private. Vercel publishes `public/` from `main` using the Other preset, with no build command or environment variables.
+2. Vercel publishes `public/` from `main` using the Other preset, with no build command or environment variables.
 3. Check [dottxt.app](https://dottxt.app) over HTTPS in a fresh test profile. Install from Safari on iOS or Chrome on Android. Reopen offline, type, close, reopen, and compare an export with the original text. Check the keyboard, scrolling, and both system themes.
