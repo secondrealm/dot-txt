@@ -38,6 +38,47 @@ test('local document', async t => {
   await page.goto(url)
   await ready(page)
   assert.equal(await page.evaluate(() => document.activeElement.id), 'editor')
+  await t.test('first visit creates editable welcome text, clearing it survives restart', async () => {
+    const welcome = `welcome to .txt.
+
+
+
+i wanted a dead-simple place to put whatever was on my mind without turning every thought into something i had to do.
+
+
+
+so i built one.
+
+
+
+no folders. no formatting. no accounts. no cloud. just one plain-text document that saves automatically on your device and works offline.
+
+
+
+clearing your browser data may delete your writing, so export a copy every now and then if it matters to you.
+
+
+
+delete this text and make it yours.
+
+
+
+— eric`
+    assert.equal(await value(), welcome)
+    await page.fill('textarea', 'my edit')
+    await ready(page)
+    await page.reload()
+    await ready(page)
+    assert.equal(await value(), 'my edit')
+    await page.fill('textarea', '')
+    await ready(page)
+    await context.close()
+    context = await launch()
+    page = context.pages()[0]
+    await page.goto(url)
+    await ready(page)
+    assert.equal(await value(), '')
+  })
   await t.test('fast edits start saving without blinking the check', async () => {
     const states = await page.evaluate(() => {
       const editor = document.querySelector('textarea')
