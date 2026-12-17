@@ -101,7 +101,7 @@ delete this and make it yours.
   await page.reload()
   await ready(page)
   assert.equal(await value(), original)
-  await t.test('favicon stays white on green in both themes', async () => {
+  await t.test('single green dot follows the system theme', async () => {
     const favicon = await context.newPage()
     try {
       await favicon.goto(url + 'favicon.svg')
@@ -109,8 +109,12 @@ delete this and make it yours.
         await favicon.emulateMedia({ colorScheme })
         for (const size of [16, 32, 48]) {
           await favicon.setViewportSize({ width: size, height: size })
-          assert.equal(await favicon.locator('path:visible').evaluate(el => getComputedStyle(el).fill), 'rgb(255, 255, 255)')
-          assert.equal(await favicon.locator('rect').evaluate(el => getComputedStyle(el).fill), 'rgb(35, 121, 64)')
+          assert.deepEqual(await favicon.locator('circle').boundingBox(), {
+            x: size / 8, y: size / 8, width: size * .75, height: size * .75
+          })
+          const fill = await favicon.locator('circle').evaluate(el => getComputedStyle(el).fill)
+          assert.equal(fill, colorScheme === 'dark' ? 'rgb(120, 189, 139)' : 'rgb(35, 121, 64)')
+          assert.equal(await favicon.locator('rect').count(), 0)
         }
       }
     } finally {
@@ -130,8 +134,10 @@ delete this and make it yours.
         const ctx = canvas.getContext('2d')
         ctx.drawImage(icon, 0, 0)
         const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data
-        if (pixels.slice(0, 4).join() !== '35,121,64,255' ||
-            !pixels.some((v, i) => i % 4 === 0 && v === 255 && pixels[i+1] === 255 && pixels[i+2] === 255)) {
+        const center = Math.floor(canvas.width / 2) * (canvas.width + 1) * 4
+        const opaque = name.startsWith('maskable') || ['152', '167', '180'].includes(name)
+        if (pixels.slice(center, center + 4).join() !== '35,121,64,255' ||
+            pixels[3] !== (opaque ? 255 : 0)) {
           throw new Error('Unexpected icon colors in ' + name)
         }
         results.push([icon.naturalWidth, icon.naturalHeight])

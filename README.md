@@ -41,6 +41,6 @@ Keep [secondrealm/dot-txt](https://github.com/secondrealm/dot-txt) private. Run 
 
 ## Icons
 
-Run `node icons.js` to regenerate the centered, bold monospaced .TXT icon. All favicons and app icons use white lettering on green (`#237940`) in both system themes. PNG and ICO favicons cover 16, 32 and 48 px, Apple touch icons cover 152, 167 and 180 px, and standard and maskable installation icons cover 192 and 512 px. The header retains its separate notepad save indicator.
+Run `node icons.js` to regenerate the raster icons from `public/favicon.svg`. The SVG favicon is a single green dot on transparency, using `#237940` in light mode and `#78bd8b` in dark mode. Raster icons use the darker green. Apple touch and maskable icons have an opaque off-white background. PNG and ICO favicons cover 16, 32 and 48 px, Apple touch icons cover 152, 167 and 180 px, and standard and maskable installation icons cover 192 and 512 px. The header retains its separate notepad save indicator.
 
 New documents start with editable dotTXT welcome text. Existing documents, including empty ones and previous welcome messages, are never rewritten during an update.
