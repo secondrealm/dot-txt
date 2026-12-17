@@ -12,14 +12,13 @@ const tiny = 'M0 9h2v2H0z M3 5h4v1H5.7v5H4.3V6H3z ' +
 function icon(size, adaptive = false) {
   const small = size <= 32
   const box = small ? 16 : 100
-  const theme = adaptive ? `<style>
-    @media (prefers-color-scheme: dark) { rect { fill: #f5f4f1 } path { fill: #191919 } }
+  const sizeRules = adaptive ? `<style>
     @media (max-width: 32px) { #regular { display: none } #small { display: inline } }
   </style>` : ''
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box} ${box}">
   <title>.TXT</title>
-  ${theme}
-  <rect width="100%" height="100%" fill="#191919"/>
+  ${sizeRules}
+  <rect width="100%" height="100%" fill="#237940"/>
   <path id="regular" fill="#fff" d="${small ? tiny : letters}"/>
   ${adaptive ? `<path id="small" display="none" transform="scale(6.25)" fill="#fff" d="${tiny}"/>` : ''}
 </svg>\n`

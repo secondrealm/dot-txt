@@ -101,6 +101,22 @@ delete this and make it yours.
   await page.reload()
   await ready(page)
   assert.equal(await value(), original)
+  await t.test('favicon stays white on green in both themes', async () => {
+    const favicon = await context.newPage()
+    try {
+      await favicon.goto(url + 'favicon.svg')
+      for (const colorScheme of ['light', 'dark']) {
+        await favicon.emulateMedia({ colorScheme })
+        for (const size of [16, 32, 48]) {
+          await favicon.setViewportSize({ width: size, height: size })
+          assert.equal(await favicon.locator('path:visible').evaluate(el => getComputedStyle(el).fill), 'rgb(255, 255, 255)')
+          assert.equal(await favicon.locator('rect').evaluate(el => getComputedStyle(el).fill), 'rgb(35, 121, 64)')
+        }
+      }
+    } finally {
+      await favicon.close()
+    }
+  })
   await t.test('offline icons and stable save states', async () => {
     const sizes = await page.evaluate(async () => {
       const results = []
@@ -108,6 +124,16 @@ delete this and make it yours.
         const icon = new Image()
         icon.src = '/' + name + '.png'
         await icon.decode()
+        const canvas = document.createElement('canvas')
+        canvas.width = icon.naturalWidth
+        canvas.height = icon.naturalHeight
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(icon, 0, 0)
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+        if (pixels.slice(0, 4).join() !== '35,121,64,255' ||
+            !pixels.some((v, i) => i % 4 === 0 && v === 255 && pixels[i+1] === 255 && pixels[i+2] === 255)) {
+          throw new Error('Unexpected icon colors in ' + name)
+        }
         results.push([icon.naturalWidth, icon.naturalHeight])
       }
       const svg = new Image()
