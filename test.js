@@ -25,7 +25,7 @@ test('local document', async t => {
   let page = context.pages()[0]
   const ready = p => p.waitForSelector('[data-state=saved]')
   const menu = async id => {
-    await page.click('#folder')
+    await page.click('#more')
     await page.click('#' + id)
   }
   const upload = async (data, name = 'file.txt') => {
@@ -84,7 +84,7 @@ test('local document', async t => {
     assert.deepEqual(sizes, [16, 32, 180, 192, 512, 192, 512].map(n => [n, n]))
     await page.setViewportSize({ width: 320, height: 600 })
     const bounds = () => page.evaluate(() =>
-      ['#status svg', 'h1', '#folder', 'textarea'].map(selector =>
+      ['#status svg', 'h1', '#more', 'textarea'].map(selector =>
         document.querySelector(selector).getBoundingClientRect().toJSON()))
     const initial = await bounds()
     for (const colorScheme of ['light', 'dark']) {
@@ -125,7 +125,7 @@ test('local document', async t => {
   await t.test('layout, appearance and installation readiness', async () => {
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 640 })
-      await page.click('#folder')
+      await page.click('#more')
       assert.ok(await page.evaluate(() => {
         const r = document.querySelector('#panel').getBoundingClientRect()
         return r.left >= 0 && r.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth

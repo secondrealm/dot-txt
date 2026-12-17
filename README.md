@@ -2,7 +2,7 @@
 
 One plain-text document for whatever’s on your mind. Writing something down creates no obligation to sort it, return to it, or do anything about it.
 
-Open the app and type. The check means the document is saved on this device. The folder button opens import, export, and installation.
+Open the app and type. The check means the document is saved on this device. The More (•••) button opens import, export, and installation.
 
 ## Storage and privacy
 
@@ -15,7 +15,7 @@ Open the app and type. The check means the document is saved on this device. The
 
 ## Architecture
 
-The static site lives in public/. A native textarea handles plain text and scrolling. CSS follows the system appearance. The folder uses a native popover and import uses a modal dialog. Use a recent browser with these features.
+The static site lives in public/. A native textarea handles plain text and scrolling. CSS follows the system appearance. The More button uses a native popover and import uses a modal dialog. Use a recent browser with these features.
 
 app.js starts a write on input and coalesces edits while a write is pending. store.js compares the loaded revision and replaces one record inside a single IndexedDB read/write transaction. Only transaction completion signals success. A failed initial read leaves editing disabled to protect the previous document.
 
