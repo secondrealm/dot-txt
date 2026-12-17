@@ -2,15 +2,19 @@ let db
 let revision = 0
 const key = 'text'
 
-const welcome = [
-  'welcome to .txt.',
-  'i wanted a dead-simple place to put whatever was on my mind without turning every thought into something i had to do.',
-  'so i built one.',
-  'no folders. no formatting. no accounts. no cloud. just one plain-text document that saves automatically on your device and works offline.',
-  'clearing your browser data may delete your writing, so export a copy every now and then if it matters to you.',
-  'delete this text and make it yours.',
-  '— eric'
-].join('\n\n')
+const welcome = `welcome to .txt.
+
+it's a dead-simple notepad. one document. plain text. no accounts, no cloud, no bullshit.
+
+everything you write is automatically saved on your device.
+
+it's a progressive web app (PWA), so you can use it in your browser or install it directly from the ••• menu. no app store necessary.
+
+clearing your browser data may delete your writing. export a copy every now and then.
+
+anyway, delete this text and make it yours.
+
+— eric`
 
 export async function load() {
   db = await new Promise((resolve, reject) => {

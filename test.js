@@ -41,15 +41,15 @@ test('local document', async t => {
   await t.test('first visit creates editable welcome text, clearing it survives restart', async () => {
     const welcome = `welcome to .txt.
 
-i wanted a dead-simple place to put whatever was on my mind without turning every thought into something i had to do.
+it's a dead-simple notepad. one document. plain text. no accounts, no cloud, no bullshit.
 
-so i built one.
+everything you write is automatically saved on your device.
 
-no folders. no formatting. no accounts. no cloud. just one plain-text document that saves automatically on your device and works offline.
+it's a progressive web app (PWA), so you can use it in your browser or install it directly from the ••• menu. no app store necessary.
 
-clearing your browser data may delete your writing, so export a copy every now and then if it matters to you.
+clearing your browser data may delete your writing. export a copy every now and then.
 
-delete this text and make it yours.
+anyway, delete this text and make it yours.
 
 — eric`
     assert.equal(await value(), welcome)
