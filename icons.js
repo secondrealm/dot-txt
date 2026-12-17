@@ -1,17 +1,17 @@
 import { chromium } from 'playwright'
 import { readFile, writeFile } from 'node:fs/promises'
 
-const icon = await readFile('public/favicon.svg', 'utf8')
+const faviconSvg = await readFile('public/favicon.svg', 'utf8')
+const appSvg = await readFile('app-icon.svg', 'utf8')
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
   const page = await browser.newPage({ colorScheme: 'light' })
   for (const size of [16, 32, 48, 152, 167, 180, 192, 512]) {
     await page.setViewportSize({ width: size, height: size })
     const favicon = size <= 48
-    const background = favicon ? 'transparent' : '#191919'
-    await page.setContent(`<body style="margin:0;background:${background}">${icon}`)
+    await page.setContent('<body style="margin:0">' + (favicon ? faviconSvg : appSvg))
     const png = await page.screenshot({ path: 'public/' + size + '.png', omitBackground: favicon })
-    // The centered dot occupies 75% of the width, inside the maskable safe circle.
+    // The wordmark fits inside the maskable safe circle.
     if (size >= 192) await writeFile('public/maskable-' + size + '.png', png)
   }
 } finally {
