@@ -242,7 +242,7 @@ delete this and make it yours.
     await context.setOffline(false)
   })
 
-  await t.test('storage notice below About on desktop and touch screens', async () => {
+  await t.test('floating desktop dropdown and full-width mobile menu', async () => {
     for (const [width, height, mobile] of [[1440, 900, false], [390, 844, true], [320, 568, true]]) {
       const device = await context.browser().newContext({
         viewport: { width, height }, isMobile: mobile, hasTouch: mobile
@@ -251,12 +251,35 @@ delete this and make it yours.
         const preview = await device.newPage()
         await preview.goto(url)
         await ready(preview)
+        const header = await preview.locator('#document-header').boundingBox()
+        const editor = preview.locator('textarea')
+        const initial = await editor.boundingBox()
         if (mobile) await preview.tap('#more')
         else await preview.click('#more')
+        assert.deepEqual(await preview.locator('#document-header').boundingBox(), header)
+        const panel = await preview.locator('#panel').boundingBox()
+        if (mobile) {
+          assert.equal(panel.width, width)
+          assert.equal(panel.y, header.height)
+          assert.equal((await editor.boundingBox()).y, initial.y + panel.height)
+        } else {
+          assert.equal(panel.width, 300)
+          assert.equal(panel.x + panel.width, width - 12)
+          assert.deepEqual(await editor.boundingBox(), initial)
+        }
+        assert.ok(await preview.isVisible('#more path'))
+        assert.ok(await preview.isHidden('#more circle'))
         const notice = preview.locator('#about-link + .notice')
         assert.equal((await notice.textContent()).trim(), 'Clearing browser data may delete your document. Export a copy for safekeeping.')
         for (const colorScheme of ['light', 'dark']) {
           await preview.emulateMedia({ colorScheme })
+          if (!mobile) {
+            const lines = await notice.evaluate(el => {
+              const css = getComputedStyle(el)
+              return (el.clientHeight - parseFloat(css.paddingTop)) / parseFloat(css.lineHeight)
+            })
+            assert.equal(lines, 3)
+          }
           const styles = await notice.evaluate(el => {
             const css = getComputedStyle(el)
             const icon = getComputedStyle(el.querySelector('svg'))
@@ -269,6 +292,11 @@ delete this and make it yours.
             : ['rgb(170, 170, 170)', 'rgb(239, 185, 70)']
           assert.deepEqual(styles, ['1px', '14px', '12px', '10px', '20px', ...colors, true])
         }
+        const close = preview.getByRole('button', { name: 'Close menu' })
+        if (mobile) await close.tap()
+        else await close.click()
+        assert.deepEqual(await editor.boundingBox(), initial)
+        assert.ok(await preview.isHidden('#panel'))
       } finally {
         await device.close()
       }
@@ -284,6 +312,7 @@ delete this and make it yours.
         return r.left >= 0 && r.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth
       }))
       await page.keyboard.press('Escape')
+      assert.ok(await page.isHidden('#panel'))
     }
     const top = await page.locator('#document-header').boundingBox()
     await page.fill('textarea', 'long line\n'.repeat(200))
@@ -292,6 +321,10 @@ delete this and make it yours.
       el.scrollTop = el.scrollHeight
       return el.scrollTop > 0
     }))
+    const scroll = await page.locator('textarea').evaluate(el => el.scrollTop)
+    await page.click('#more')
+    await page.click('#more')
+    assert.equal(await page.locator('textarea').evaluate(el => el.scrollTop), scroll)
     assert.deepEqual(await page.locator('#document-header').boundingBox(), top)
     await page.fill('textarea', '')
     await ready(page)

@@ -16,7 +16,7 @@ Open the app and type. The check means the document is saved on this device. The
 
 ## Architecture
 
-The static site lives in public/. A native textarea handles plain text and scrolling. CSS follows the system appearance. The More button uses a native popover and import uses a modal dialog. Use a recent browser with these features.
+The static site lives in public/. A native textarea handles plain text and scrolling. CSS follows the system appearance. The More button opens a floating dropdown on desktop and expands a full-width menu below the header on narrow screens. Close it with × or Escape. Import uses a modal dialog. Use a recent browser with these features.
 
 app.js starts a write on input and coalesces edits while a write is pending. store.js compares the loaded revision and replaces one record inside a single IndexedDB read/write transaction. Only transaction completion signals success. A failed initial read leaves editing disabled to protect the previous document.
 

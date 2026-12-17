@@ -34,55 +34,56 @@
       <span id="message">Opening local document…</span>
     </div>
     <h1>dotTXT</h1>
-    <button id="more" aria-label="More options" popovertarget="panel">
+    <button id="more" aria-label="More options" aria-controls="panel" aria-expanded="false">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="5" cy="12" r="1.7"/>
         <circle cx="12" cy="12" r="1.7"/>
         <circle cx="19" cy="12" r="1.7"/>
+        <path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="1.7"/>
       </svg>
     </button>
-    <div id="panel" popover>
-      <button id="import" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 15V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
-        </svg>
-        Import file
-      </button>
-      <button id="export" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
-        </svg>
-        Export .txt
-      </button>
-      <button id="export-md" disabled>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
-        </svg>
-        Export .md
-      </button>
-      <button id="install">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M10 4H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2M12 17v4m-5 0h10M17 2v10m-4-4 4 4 4-4"/>
-        </svg>
-        Install dotTXT
-      </button>
-      <hr>
-      <a id="about-link" href="#about">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 11v6m0-10v.2"/>
-        </svg>
-        About
-      </a>
-      <p class="notice">
-        <svg viewBox="0 0 24 24" role="img" aria-label="Caution">
-          <path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 9v5m0 3v.1"/>
-        </svg>
-        Clearing browser data may delete your document. Export a copy for safekeeping.
-      </p>
-      <p id="offline" hidden>Offline access is unavailable.</p>
-    </div>
   </header>
+  <nav id="panel" aria-label="Document options" hidden>
+    <button id="import" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 15V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+      </svg>
+      Import file
+    </button>
+    <button id="export" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+      </svg>
+      Export .txt
+    </button>
+    <button id="export-md" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+      </svg>
+      Export .md
+    </button>
+    <button id="install">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 4H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2M12 17v4m-5 0h10M17 2v10m-4-4 4 4 4-4"/>
+      </svg>
+      Install dotTXT
+    </button>
+    <hr>
+    <a id="about-link" href="#about">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M12 11v6m0-10v.2"/>
+      </svg>
+      About
+    </a>
+    <p class="notice">
+      <svg viewBox="0 0 24 24" role="img" aria-label="Caution">
+        <path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 9v5m0 3v.1"/>
+      </svg>
+      Clearing browser data may delete your document. Export a copy for safekeeping.
+    </p>
+    <p id="offline" hidden>Offline access is unavailable.</p>
+  </nav>
   <textarea id="editor" aria-label="Plain text document" readonly autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" translate="no"></textarea>
   <main id="about" hidden>
     <header>

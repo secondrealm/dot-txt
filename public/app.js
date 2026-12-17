@@ -4,6 +4,7 @@ const byId = id => document.getElementById(id)
 const editor = byId('editor')
 const status = byId('status')
 const panel = byId('panel')
+const more = byId('more')
 const picker = byId('picker')
 const dialog = byId('dialog')
 const replace = byId('replace')
@@ -13,6 +14,30 @@ let dirty = false
 let writing
 let blocked = false
 let importingFile = false
+
+function setMenu(open) {
+  panel.hidden = !open
+  more.setAttribute('aria-expanded', String(open))
+  more.setAttribute('aria-label', open ? 'Close menu' : 'More options')
+  if (open) {
+    more.focus({ preventScroll: true })
+    panel.scrollTop = 0
+  }
+}
+
+more.onclick = () => setMenu(panel.hidden)
+document.addEventListener('click', event => {
+  if (!panel.hidden && !panel.contains(event.target) && !more.contains(event.target)) setMenu(false)
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !panel.hidden) {
+    setMenu(false)
+    more.focus({ preventScroll: true })
+  }
+})
+editor.addEventListener('focus', () => {
+  if (!panel.hidden) setMenu(false)
+})
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() =>
@@ -93,7 +118,7 @@ function download(extension) {
 }
 backup.onclick = () => download('txt')
 function exportFile(extension) {
-  panel.hidePopover()
+  setMenu(false)
   download(extension)
   editor.focus()
 }
@@ -121,7 +146,7 @@ function ask(title, message, importing = false) {
 }
 
 byId('install').onclick = async () => {
-  panel.hidePopover()
+  setMenu(false)
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
     return ask('Install dotTXT', 'You’re already using the installed app.')
   }
@@ -135,7 +160,7 @@ byId('install').onclick = async () => {
 }
 
 byId('import').onclick = () => {
-  panel.hidePopover()
+  setMenu(false)
   picker.click()
 }
 
@@ -178,7 +203,7 @@ picker.onchange = async () => {
 // Keep the editor mounted so About preserves unsaved text and undo history.
 function showPage() {
   const about = location.hash === '#about'
-  panel.hidePopover()
+  setMenu(false)
   byId('document-header').hidden = editor.hidden = about
   byId('about').hidden = !about
   document.title = about ? 'About dotTXT' : 'dotTXT'
@@ -198,7 +223,7 @@ try {
   editor.readOnly = false
   byId('import').disabled = byId('export').disabled = byId('export-md').disabled = false
   saved()
-  editor.focus()
+  if (panel.hidden) editor.focus()
 } catch {
   indicate('error', 'Can’t open local storage. Check browser settings and reload.')
 }
