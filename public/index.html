@@ -78,7 +78,7 @@
     </a>
     <p class="notice">
       <svg viewBox="0 0 24 24" role="img" aria-label="Caution">
-        <path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 9v5m0 3v.1"/>
+        <path id="caution-icon" d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 9v5m0 3v.1"/>
       </svg>
       Clearing browser data may delete your document. Export a copy for safekeeping.
     </p>
@@ -98,7 +98,14 @@
       <p><strong><span class="brand">dotTXT</span> |</strong> the dead-simple text editor</p>
       <p>One document. Automatically saved. Right where you left it. No accounts, no cloud, no distractions.</p>
       <ul>
-        <li><strong>Storage</strong> Your writing saves locally in your browser. Clearing browser data can erase your writing. Export a .txt or .md file for a portable backup.</li>
+        <li>
+          <strong>Storage</strong>
+          Your writing saves locally in your browser. Export a .txt or .md file for a portable backup.
+          <span class="notice">
+            <svg viewBox="0 0 24 24" role="img" aria-label="Caution"><use href="#caution-icon"/></svg>
+            Clearing browser data can erase your writing.
+          </span>
+        </li>
         <li><strong>File support</strong> Import and export <code>.txt</code> and <code>.md</code> files.</li>
         <li><strong>Installation</strong> Install directly from your browser without an app store.</li>
         <li><strong>Privacy</strong> No accounts, cloud storage, or cross-device synchronization.</li>

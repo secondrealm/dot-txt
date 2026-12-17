@@ -116,8 +116,9 @@ dialog {
 #panel :is(button, a) { display: flex; gap: 8px; align-items: center; text-align: left; width: 100% }
 #panel svg { flex: none; width: 16px; height: 16px; stroke-width: 1.9; color: var(--muted) }
 #panel hr { border: 0; border-top: 1px solid var(--line); margin: 10px 8px }
-#panel .notice { display: flex; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px }
-#panel .notice svg { width: 20px; height: 20px; stroke-width: 1.7; color: var(--caution) }
+.notice { display: flex; gap: 10px }
+#panel .notice { border-top: 1px solid var(--line); padding-top: 12px }
+#panel .notice svg, #about .notice svg { flex: none; width: 20px; height: 20px; stroke-width: 1.7; color: var(--caution) }
 #panel p { font-size: 14px; margin: 10px }
 p { line-height: 1.5; color: var(--muted) }
 dialog { width: min(440px, 94vw); padding: 24px; overflow-wrap: anywhere }
@@ -139,6 +140,8 @@ a { color: inherit; text-underline-offset: .2em }
 .about-content ul { padding: 0; list-style: none; margin: 24px 0 }
 .about-content li { margin: 14px 0; color: var(--muted) }
 .about-content strong, dt { font-weight: 600; color: var(--ink) }
+.about-content .notice { margin-top: 6px; gap: 8px }
+.about-content .notice svg { margin-top: 2px }
 .about-content li strong { display: block }
 .about-content dl { border-top: 1px solid var(--line); padding-top: 12px; margin: 0 }
 .about-content dl div { padding: 8px 0 }
