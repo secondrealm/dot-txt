@@ -40,17 +40,12 @@ test('local document', async t => {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'editor')
   await t.test('first visit creates editable welcome text, clearing it survives restart', async () => {
     const welcome = `welcome to .txt.
-
-it's a dead-simple notepad. one document. plain text. no accounts, no cloud, no bullshit.
-
+a dead-simple notepad at dottxt.app.
+one document. plain text. no accounts, no cloud, no bullshit.
 everything you write is automatically saved on your device.
-
-it's a progressive web app (PWA), so you can use it in your browser or install it directly from the ••• menu. no app store necessary.
-
+.txt is a progressive web app (PWA). use it in your browser or install it from the ••• menu. no app store necessary.
 clearing your browser data may delete your writing. export a copy every now and then.
-
 anyway, delete this text and make it yours.
-
 — eric`
     assert.equal(await value(), welcome)
     await page.fill('textarea', 'my edit')
