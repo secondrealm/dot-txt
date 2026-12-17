@@ -135,6 +135,9 @@ delete this and make it yours.
   })
   await t.test('About works offline and returns to the same editor', async () => {
     const before = await value()
+    assert.deepEqual(await page.locator('#panel > :is(button, hr, a)').evaluateAll(
+      nodes => nodes.map(el => el.id || el.localName)
+    ), ['import', 'export', 'export-md', 'install', 'hr', 'about-link'])
     await menu('about-link')
     await page.waitForSelector('#about-title')
     assert.equal(await page.title(), 'About dotTXT')
@@ -237,6 +240,39 @@ delete this and make it yours.
       }
     }
     await context.setOffline(false)
+  })
+
+  await t.test('storage notice below About on desktop and touch screens', async () => {
+    for (const [width, height, mobile] of [[1440, 900, false], [390, 844, true], [320, 568, true]]) {
+      const device = await context.browser().newContext({
+        viewport: { width, height }, isMobile: mobile, hasTouch: mobile
+      })
+      try {
+        const preview = await device.newPage()
+        await preview.goto(url)
+        await ready(preview)
+        if (mobile) await preview.tap('#more')
+        else await preview.click('#more')
+        const notice = preview.locator('#about-link + .notice')
+        assert.equal((await notice.textContent()).trim(), 'Clearing browser data may delete your document. Export a copy for safekeeping.')
+        for (const colorScheme of ['light', 'dark']) {
+          await preview.emulateMedia({ colorScheme })
+          const styles = await notice.evaluate(el => {
+            const css = getComputedStyle(el)
+            const icon = getComputedStyle(el.querySelector('svg'))
+            const rect = el.getBoundingClientRect()
+            return [css.borderTopWidth, css.fontSize, css.paddingTop, css.gap, icon.width,
+              css.color, icon.color, rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight]
+          })
+          const colors = colorScheme === 'light'
+            ? ['rgb(96, 102, 96)', 'rgb(173, 113, 0)']
+            : ['rgb(170, 170, 170)', 'rgb(239, 185, 70)']
+          assert.deepEqual(styles, ['1px', '14px', '12px', '10px', '20px', ...colors, true])
+        }
+      } finally {
+        await device.close()
+      }
+    }
   })
 
   await t.test('layout, appearance and installation readiness', async () => {

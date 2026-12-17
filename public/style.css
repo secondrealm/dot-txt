@@ -81,7 +81,7 @@ textarea {
   font: 19px/1.54 system-ui, sans-serif;
 }
 #panel, dialog {
-  width: min(330px, 92vw);
+  width: min(240px, 92vw);
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--paper);
@@ -90,11 +90,11 @@ textarea {
   box-shadow: 0 6px 30px #0001;
 }
 #panel { inset: 64px 12px auto auto; margin: 0; padding: 8px; max-height: calc(100dvh - 66px) }
-#panel :is(button, a), .notice { display: flex; gap: 10px }
-#panel :is(button, a) { align-items: center; text-align: left; width: 100% }
-#panel svg { flex: none; width: 20px; height: 20px; stroke-width: 1.7; color: var(--muted) }
-.notice { border-top: 1px solid var(--line); padding-top: 12px }
-#panel .notice svg { color: var(--caution) }
+#panel :is(button, a) { display: flex; gap: 8px; align-items: center; text-align: left; width: 100% }
+#panel svg { flex: none; width: 16px; height: 16px; stroke-width: 1.9; color: var(--muted) }
+#panel hr { border: 0; border-top: 1px solid var(--line); margin: 10px 8px }
+#panel .notice { display: flex; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px }
+#panel .notice svg { width: 20px; height: 20px; stroke-width: 1.7; color: var(--caution) }
 #panel p { font-size: 14px; margin: 10px }
 p { line-height: 1.5; color: var(--muted) }
 dialog { width: min(440px, 94vw); padding: 24px; overflow-wrap: anywhere }
