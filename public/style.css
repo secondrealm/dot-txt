@@ -15,7 +15,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font: 16px Arial, sans-serif;
+  font: 16px system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   body { --paper: #191919; --check: #78bd8b; --error: #ff9088; --ink: #eee; --muted: #aaa; --caution: #efb946; --line: #434343 }
@@ -78,7 +78,7 @@ textarea {
   outline: none;
   background: inherit;
   color: inherit;
-  font: 19px/1.54 Arial, sans-serif;
+  font: 19px/1.54 system-ui, sans-serif;
 }
 #panel, dialog {
   width: min(330px, 92vw);
