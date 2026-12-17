@@ -7,14 +7,12 @@ try {
   const page = await browser.newPage({ colorScheme: 'light' })
   for (const size of [16, 32, 48, 152, 167, 180, 192, 512]) {
     await page.setViewportSize({ width: size, height: size })
-    await page.setContent('<body style="margin:0">' + icon)
-    const apple = [152, 167, 180].includes(size)
-    if (!apple) await page.screenshot({ path: 'public/' + size + '.png', omitBackground: true })
-    // Apple touch and maskable icons need an opaque tile.
-    if (apple || size >= 192) {
-      await page.evaluate(() => { document.body.style.background = '#f8f9f7' })
-      await page.screenshot({ path: 'public/' + (apple ? '' : 'maskable-') + size + '.png' })
-    }
+    const favicon = size <= 48
+    const background = favicon ? 'transparent' : '#191919'
+    await page.setContent(`<body style="margin:0;background:${background}">${icon}`)
+    const png = await page.screenshot({ path: 'public/' + size + '.png', omitBackground: favicon })
+    // The centered dot occupies 75% of the width, inside the maskable safe circle.
+    if (size >= 192) await writeFile('public/maskable-' + size + '.png', png)
   }
 } finally {
   await browser.close()

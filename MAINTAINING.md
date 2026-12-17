@@ -17,7 +17,7 @@ The host receives requests for static files and updates. The app uses no analyti
 
 **Increment the cache version in `public/sw.js` whenever a cached file changes.** Keep the asset list current. The service worker caches the app shell only. Close all open app windows and tabs to let a waiting worker activate.
 
-`public/app.webmanifest` defines the standalone app. After editing `public/favicon.svg`, run `node icons.js` to regenerate the raster icons. The SVG follows the system theme. Raster icons use the darker green, with an opaque background for Apple touch and maskable icons.
+`public/app.webmanifest` defines the standalone app. After editing `public/favicon.svg`, run `node icons.js` to regenerate the raster icons. The SVG follows the system theme. Raster favicons use the darker green on transparency. Installed app icons, including Apple touch and maskable icons, use the same green dot (`#237940`) on an opaque dark background (`#191919`).
 
 ## Test and deploy
 

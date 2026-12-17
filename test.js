@@ -135,9 +135,11 @@ delete this and make it yours.
         ctx.drawImage(icon, 0, 0)
         const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data
         const center = Math.floor(canvas.width / 2) * (canvas.width + 1) * 4
-        const opaque = name.startsWith('maskable') || ['152', '167', '180'].includes(name)
-        if (pixels.slice(center, center + 4).join() !== '35,121,64,255' ||
-            pixels[3] !== (opaque ? 255 : 0)) {
+        const favicon = canvas.width <= 48
+        const dot = pixels.slice(center, center + 4).join()
+        const background = pixels.slice(0, 4).join()
+        if (dot !== '35,121,64,255' ||
+            background !== (favicon ? '0,0,0,0' : '25,25,25,255')) {
           throw new Error('Unexpected icon colors in ' + name)
         }
         results.push([icon.naturalWidth, icon.naturalHeight])
