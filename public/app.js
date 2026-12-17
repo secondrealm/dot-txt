@@ -142,12 +142,12 @@ picker.onchange = async () => {
   if (!file) return
   let text
   try {
-    if (!/\.txt$/i.test(file.name)) throw Error()
+    if (!/\.(?:txt|md)$/i.test(file.name)) throw Error()
     const bytes = await file.arrayBuffer()
     text = new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/\r\n?/g, '\n')
     if (!text.trim() || text.includes('\0')) throw Error()
   } catch {
-    return ask('Couldn’t import', 'Choose a nonempty UTF-8 .txt file. Your document hasn’t changed.')
+    return ask('Couldn’t import', 'Choose a nonempty UTF-8 .txt or .md file. Your document hasn’t changed.')
   }
   editor.readOnly = true
   try {

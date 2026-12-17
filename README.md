@@ -11,7 +11,7 @@ Open the app and type. The check means the document is saved on this device. The
 - The document belongs to a browser profile and origin. Private browsing, low disk space, browser eviction, profile removal, and some app removals can erase data. A different browser, device, port, or domain may show a blank document. Export from localhost before moving to dottxt.app.
 - Text stays in IndexedDB. There are no analytics, external fonts, remote APIs, or synchronization. The host receives ordinary requests for static files and updates. Browser extensions, keyboards, and device backups are outside the app’s control. Storage is not separately encrypted.
 - Wait for the check before closing. A crash or forced quit can lose edits still in progress. If saving fails, export before leaving. If another tab saved first, export any unsaved text and reload to read the stored copy.
-- Import accepts nonblank UTF-8 .txt files without NUL characters. It normalizes line endings to LF. Cancel leaves the document intact. Confirming replaces the whole document, so export a backup first. Export downloads the current editor contents as UTF-8, including any unsaved edits.
+- **Import file** reads nonblank UTF-8 `.txt` and `.md` files locally and rejects NUL characters. Markdown stays plain text, with no rendering, formatting, or syntax highlighting. It normalizes line endings to LF. Cancel leaves the document intact. Confirming replaces the whole document, so export a backup first. **Export .txt** always downloads a UTF-8 `.txt` file containing the current editor contents, including any unsaved edits.
 
 ## Architecture
 

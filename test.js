@@ -30,7 +30,7 @@ test('local document', async t => {
   }
   const upload = async (data, name = 'file.txt') => {
     await menu('import')
-    await page.setInputFiles('#picker', { name, mimeType: 'text/plain', buffer: Buffer.from(data) })
+    await page.setInputFiles('#picker', { name, mimeType: name.endsWith('.md') ? 'text/markdown' : 'text/plain', buffer: Buffer.from(data) })
     await page.waitForSelector('dialog[open]')
   }
   const value = () => page.inputValue('textarea')
@@ -149,6 +149,37 @@ anyway, delete this text and make it yours.
     const exported = page.waitForEvent('download')
     await menu('export')
     assert.equal(await readFile(await (await exported).path(), 'utf8'), await value())
+  })
+
+  await t.test('offline Markdown import preserves literal text and exports only .txt', async () => {
+    await context.setOffline(true)
+    const previous = await value()
+    assert.equal((await page.textContent('#import')).trim(), 'Import file')
+    assert.equal(await page.getAttribute('#picker', 'accept'), '.txt,.md')
+    for (const [name, data] of [['wrong.md.html', '# test'], ['blank.md', '  '],
+      ['binary.md', 'a\0b'], ['invalid.md', Buffer.from([255])]]) {
+      await upload(data, name)
+      assert.equal(await page.isVisible('#replace'), false)
+      await page.click('#cancel')
+      assert.equal(await value(), previous)
+    }
+    const markdown = '# Title\n\n**bold** and [link](example)\n\n<div>literal</div>\n'
+    await upload(markdown, 'notes.md')
+    assert.ok(await page.isVisible('#replace'))
+    await page.click('#cancel')
+    assert.equal(await value(), previous)
+    await upload(markdown, 'notes.md')
+    await page.click('#replace')
+    await ready(page)
+    await page.reload()
+    await ready(page)
+    assert.equal(await value(), markdown)
+    const pending = page.waitForEvent('download')
+    await menu('export')
+    const download = await pending
+    assert.equal(download.suggestedFilename(), 'document.txt')
+    assert.equal(await readFile(await download.path(), 'utf8'), markdown)
+    await context.setOffline(false)
   })
 
   await t.test('layout, appearance and installation readiness', async () => {
