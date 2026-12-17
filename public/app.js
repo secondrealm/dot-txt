@@ -24,28 +24,40 @@ window.addEventListener('beforeinstallprompt', event => {
   installPrompt = event
 })
 
+let pendingIndicator
 function indicate(state, message) {
   status.dataset.state = state
   status.title = message
-  byId('message').textContent = message
+  clearTimeout(pendingIndicator)
+  const show = () => {
+    status.dataset.display = state
+    const label = byId('message')
+    if (label.textContent !== message) label.textContent = message
+  }
+  // Only delay the visual change and announcement, never the write.
+  if (state === 'saving' && status.dataset.display === 'saved') {
+    pendingIndicator = setTimeout(show, 250)
+  } else {
+    show()
+  }
 }
 
 function saved() {
-  indicate('saved', 'Saved on this device')
+  indicate('saved', 'Saved. All changes saved locally.')
 }
 
 function failure(error) {
   if (error instanceof Conflict) {
     blocked = true
-    indicate('error', 'Changed in another tab. Export your text before reloading.')
+    indicate('error', 'Save failed. Another tab edited this text. Export before reloading.')
   } else {
-    indicate('error', 'Not saved. Export your text for a backup.')
+    indicate('error', 'Save failed. Export your text for a backup.')
   }
 }
 
 // Start immediately. While a write is pending, keep only the latest edit.
 async function flush() {
-  indicate('saving', 'Saving on this device…')
+  indicate('saving', 'Saving. Changes are being saved locally.')
   try {
     while (dirty) {
       const snapshot = editor.value
@@ -95,7 +107,7 @@ function ask(title, message, importing = false) {
   return new Promise(resolve => {
     replace.onclick = () => {
       importingFile = true
-      indicate('saving', 'Saving on this device…')
+      indicate('saving', 'Saving. Changes are being saved locally.')
     }
     dialog.onclose = () => {
       editor.focus()
@@ -145,7 +157,7 @@ picker.onchange = async () => {
     }
     const warning = editor.value ? 'This replaces all current text. Export a backup first if you want to keep it.' : 'This will become your document.'
     if (!await ask('Import “' + file.name + '”?', warning, true)) return
-    indicate('saving', 'Saving on this device…')
+    indicate('saving', 'Saving. Changes are being saved locally.')
     await save(text)
     editor.value = text
     editor.setSelectionRange(0, 0)

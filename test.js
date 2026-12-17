@@ -38,6 +38,19 @@ test('local document', async t => {
   await page.goto(url)
   await ready(page)
   assert.equal(await page.evaluate(() => document.activeElement.id), 'editor')
+  await t.test('fast edits start saving without blinking the check', async () => {
+    const states = await page.evaluate(() => {
+      const editor = document.querySelector('textarea')
+      editor.value = 'a'
+      editor.dispatchEvent(new Event('input'))
+      const { state, display } = document.querySelector('#status').dataset
+      return [state, display]
+    })
+    assert.deepEqual(states, ['saving', 'saved'])
+    await ready(page)
+    await page.fill('textarea', '')
+    await ready(page)
+  })
   await page.keyboard.insertText(original)
   await page.keyboard.type('123456789')
   await ready(page)
@@ -54,6 +67,38 @@ test('local document', async t => {
   await page.reload()
   await ready(page)
   assert.equal(await value(), original)
+  await t.test('offline icons and stable save states', async () => {
+    const sizes = await page.evaluate(async () => {
+      const results = []
+      for (const name of ['16', '32', '180', '192', '512', 'maskable-192', 'maskable-512']) {
+        const icon = new Image()
+        icon.src = '/' + name + '.png'
+        await icon.decode()
+        results.push([icon.naturalWidth, icon.naturalHeight])
+      }
+      const svg = new Image()
+      svg.src = '/notepad.svg'
+      await svg.decode()
+      return results
+    })
+    assert.deepEqual(sizes, [16, 32, 180, 192, 512, 192, 512].map(n => [n, n]))
+    await page.setViewportSize({ width: 320, height: 600 })
+    const bounds = () => page.evaluate(() =>
+      ['#status svg', 'h1', '#folder', 'textarea'].map(selector =>
+        document.querySelector(selector).getBoundingClientRect().toJSON()))
+    const initial = await bounds()
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme })
+      const colors = new Set()
+      for (const state of ['saving', 'error', 'saved']) {
+        await page.locator('#status').evaluate((el, state) => { el.dataset.display = state }, state)
+        assert.deepEqual(await bounds(), initial)
+        assert.equal(await page.locator('#status svg > path').evaluateAll(paths => paths.filter(p => getComputedStyle(p).display !== 'none').map(p => p.getAttribute('class')).join()), state)
+        colors.add(await page.locator('#status').evaluate(el => getComputedStyle(el).color))
+      }
+      assert.equal(colors.size, 3)
+    }
+  })
   await context.setOffline(false)
 
   await t.test('safe import and portable export', async () => {
@@ -130,6 +175,7 @@ test('local document', async t => {
     await ready(other)
     await page.fill('textarea', 'stale')
     await page.waitForSelector('[data-state=error]')
+    assert.match(await page.getByRole('status').textContent(), /Save failed/)
     assert.equal(await value(), 'stale')
     await other.reload()
     await ready(other)
