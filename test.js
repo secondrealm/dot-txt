@@ -385,8 +385,45 @@ delete this and make it yours.
     } finally {
       await browser.send('PWA.uninstall', app)
     }
+
+  })
+
+  await t.test('a rejected browser prompt falls back to installation instructions', async () => {
+    await page.evaluate(() => {
+      const event = new Event('beforeinstallprompt', { cancelable: true })
+      event.prompt = async () => { throw new DOMException('Unavailable', 'NotAllowedError') }
+      window.dispatchEvent(event)
+    })
     await menu('install')
-    if (await page.isVisible('dialog')) await page.click('#cancel')
+    await page.waitForSelector('dialog[open]')
+    assert.match(await page.textContent('#detail'), /dotTXT may already be installed.*Install page as app/)
+    await page.click('#cancel')
+  })
+
+  await t.test('only a confirmed installation triggers the installed message', async () => {
+    for (const [result, installed] of [
+      [[], false], [[{ platform: 'webapp', id: 'https://example.org/' }], false],
+      ['blocked', false], [[{ platform: 'webapp', id: url }], true]
+    ]) {
+      await page.evaluate(result => {
+        Object.defineProperty(navigator, 'getInstalledRelatedApps', { configurable: true, value: async () => {
+          if (result === 'blocked') throw new Error('Blocked')
+          return result
+        } })
+      }, result)
+      await menu('install')
+      await page.waitForSelector('dialog[open]')
+      assert.equal(await page.textContent('#title'), installed ? 'dotTXT is already installed' : 'Install dotTXT')
+      await page.click('#cancel')
+    }
+    await page.evaluate(() => {
+      delete navigator.getInstalledRelatedApps
+      window.dispatchEvent(new Event('appinstalled'))
+    })
+    await menu('install')
+    await page.waitForSelector('dialog[open]')
+    assert.equal(await page.textContent('#title'), 'dotTXT is already installed')
+    await page.click('#cancel')
   })
 
   await t.test('stale tabs cannot replace newer text', async () => {

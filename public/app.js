@@ -11,6 +11,7 @@ const dialog = byId('dialog')
 const replace = byId('replace')
 const backup = byId('backup')
 let installPrompt
+let installedThisVisit = false
 let dirty = false
 let writing
 let blocked = false
@@ -45,7 +46,13 @@ if ('serviceWorker' in navigator) {
     byId('offline').hidden = false)
 }
 
+window.addEventListener('appinstalled', () => {
+  installedThisVisit = true
+  installPrompt = null
+})
+
 window.addEventListener('beforeinstallprompt', event => {
+  installedThisVisit = false
   event.preventDefault()
   installPrompt = event
 })
@@ -146,18 +153,39 @@ function ask(title, message, importing = false) {
   })
 }
 
+async function isInstalled() {
+  try {
+    const apps = await navigator.getInstalledRelatedApps?.()
+    return apps?.some(app => app.platform === 'webapp' &&
+      (app.id === location.origin + '/' || app.url === document.querySelector('link[rel=manifest]').href))
+  } catch {
+    // A blocked or unsupported check leaves the installation state unknown.
+    return false
+  }
+}
+
 byId('install').onclick = async () => {
   setMenu(false)
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-    return ask('Install dotTXT', 'You’re already using the installed app.')
+    return ask('dotTXT is already installed', 'You’re using the installed app.')
   }
+  // Keep prompt() inside the user gesture, before any asynchronous check.
   if (installPrompt) {
     const prompt = installPrompt
     installPrompt = null
-    await prompt.prompt()
-    return
+    try {
+      await prompt.prompt()
+      return
+    } catch {
+      // A stale prompt can fail if the app was installed in another tab.
+    }
   }
-  await ask('Install dotTXT', 'On iPhone or iPad, open in Safari and choose Share → Add to Home Screen. On Mac, use Safari’s File → Add to Dock. In Chrome or Edge, look for Install in the browser menu. Installation depends on your browser.')
+  const installed = installedThisVisit || await isInstalled()
+  if (dialog.open || !byId('about').hidden) return
+  if (installed) {
+    return ask('dotTXT is already installed', 'Open dotTXT from your apps or home screen.')
+  }
+  return ask('Install dotTXT', 'dotTXT may already be installed. Check your apps or home screen first. If it’s missing, choose Install or Install page as app from your browser menu. In Safari, use Share → Add to Home Screen on iPhone or iPad, or File → Add to Dock on Mac.')
 }
 
 byId('import').onclick = () => {
