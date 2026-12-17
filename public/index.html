@@ -39,10 +39,30 @@
       </svg>
     </button>
     <div id="panel" popover>
-      <button id="import" disabled>Import .txt</button>
-      <button id="export" disabled>Export .txt</button>
-      <button id="install">Install .txt</button>
-      <p>Clearing browser data may delete your document. Export a .txt file for a portable backup.</p>
+      <button id="import" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 15V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+        </svg>
+        Import .txt
+      </button>
+      <button id="export" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>
+        </svg>
+        Export .txt
+      </button>
+      <button id="install">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10 4H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2M12 17v4m-5 0h10M17 2v10m-4-4 4 4 4-4"/>
+        </svg>
+        Install .txt
+      </button>
+      <p class="notice">
+        <svg viewBox="0 0 24 24" role="img" aria-label="Caution">
+          <path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3Z M12 9v5m0 3v.1"/>
+        </svg>
+        Clearing browser data may delete your document. Export a .txt file for a portable backup.
+      </p>
       <p id="offline" hidden>Offline access is unavailable.</p>
     </div>
   </header>

@@ -5,6 +5,7 @@ body {
   --error: #b42a28;
   --ink: #414542;
   --muted: #606660;
+  --caution: #ad7100;
   --line: #d2d5d1;
   margin: 0;
   -webkit-font-smoothing: antialiased;
@@ -17,7 +18,7 @@ body {
   font: 16px Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  body { --paper: #191919; --check: #78bd8b; --error: #ff9088; --ink: #eee; --muted: #aaa; --line: #434343 }
+  body { --paper: #191919; --check: #78bd8b; --error: #ff9088; --ink: #eee; --muted: #aaa; --caution: #efb946; --line: #434343 }
 }
 header {
   position: relative;
@@ -89,7 +90,11 @@ textarea {
   box-shadow: 0 6px 30px #0001;
 }
 #panel { inset: 64px 12px auto auto; margin: 0; padding: 8px; max-height: calc(100dvh - 66px) }
-#panel button { display: block; text-align: left; width: 100% }
+#panel button, .notice { display: flex; gap: 10px }
+#panel button { align-items: center; text-align: left; width: 100% }
+#panel svg { flex: none; width: 20px; height: 20px; stroke-width: 1.7; color: var(--muted) }
+.notice { border-top: 1px solid var(--line); padding-top: 12px }
+#panel .notice svg { color: var(--caution) }
 #panel p { font-size: 14px; margin: 10px }
 p { line-height: 1.5; color: var(--muted) }
 dialog { width: min(440px, 94vw); padding: 24px; overflow-wrap: anywhere }
