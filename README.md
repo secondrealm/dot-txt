@@ -33,4 +33,4 @@ Open [localhost:4173](http://localhost:4173). Run `npm test` in a second termina
 
 See the [maintenance guide](MAINTAINING.md) for storage, offline caching, tests, and deployment.
 
-Created by [Eric Rhodes](https://secondrealm.github.io/).
+dotTXT is open source under the [MIT License](LICENSE). Created by [Eric Rhodes](https://secondrealm.github.io/).

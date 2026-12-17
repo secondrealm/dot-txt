@@ -1,4 +1,4 @@
-const cacheName = 'dot-txt-v48'
+const cacheName = 'dot-txt-v49'
 const assets = ['/', '/style.css', '/app.js', '/store.js', '/app.webmanifest',
   '/favicon.ico', '/48.png', '/152.png', '/167.png',
   '/favicon.svg', '/16.png', '/32.png', '/maskable-192.png', '/maskable-512.png',
