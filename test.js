@@ -179,18 +179,20 @@ delete this and make it yours.
     assert.equal(await page.textContent('#about-title'), 'About')
     assert.match(await page.textContent('#about ul'), /Clearing browser data can erase your writing/)
     const links = page.locator('#about dl a')
-    assert.deepEqual(await links.allTextContents(), ['Eric Rhodes', 'GitHub', 'GitHub Issues'])
+    const { version } = JSON.parse(await readFile(new URL('./package.json', import.meta.url), 'utf8'))
+    assert.deepEqual(await links.allTextContents(), ['Eric Rhodes', 'GitHub', 'GitHub Issues', version])
     assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)), [
       'https://secondrealm.github.io/',
       'https://github.com/secondrealm/dot-txt',
-      'https://github.com/secondrealm/dot-txt/issues'
+      'https://github.com/secondrealm/dot-txt/issues',
+      'https://github.com/secondrealm/dot-txt/releases/tag/v' + version
     ])
     assert.ok(await page.isHidden('textarea'))
     for (const colorScheme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme })
       const green = await page.locator('#status svg').evaluate(el => getComputedStyle(el).stroke)
       const colors = await page.locator('.about-content .brand, .about-content a').evaluateAll(nodes => nodes.map(el => getComputedStyle(el).color))
-      assert.deepEqual(colors, [green, green, green, green])
+      assert.deepEqual(colors, [green, green, green, green, green])
       assert.ok(await page.locator('#about').evaluate(el => el.scrollWidth <= el.clientWidth))
     }
     await page.getByRole('link', {name: 'Back to document'}).click()
