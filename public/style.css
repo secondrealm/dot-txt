@@ -135,11 +135,11 @@ a { color: inherit; text-underline-offset: .2em }
 #about .brand, .about-content a { color: var(--check) }
 #about-title:focus { outline: none }
 .about-content { max-width: 640px; margin: 0 auto; padding: 24px 20px 40px; line-height: 1.55 }
-.about-content > p:first-child { color: inherit; font-size: 19px; margin: 0 }
+.about-content > p:first-child { font-size: clamp(16px, 5vw, 19px); text-wrap: balance; margin: 0 }
 .about-content ul { padding: 0; list-style: none; margin: 24px 0 }
 .about-content li { margin: 14px 0; color: var(--muted) }
 .about-content strong, dt { font-weight: 600; color: var(--ink) }
-.about-content strong { display: block }
+.about-content li strong { display: block }
 .about-content dl { border-top: 1px solid var(--line); padding-top: 12px; margin: 0 }
 .about-content dl div { padding: 8px 0 }
 .about-content dt, .about-content dd { display: inline; margin: 0 }
