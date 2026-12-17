@@ -5,6 +5,7 @@ const key = 'text'
 const welcome = `one document. plain text. no bullshit.
 
 everything saves locally.
+
 more options in the ••• menu.
 
 delete this and make it yours.
