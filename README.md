@@ -1,6 +1,6 @@
 # dotTXT
 
-One plain-text document for whatever’s on your mind.
+The dead-simple text editor. One text document for whatever’s on your mind.
 
 [Open dotTXT](https://dottxt.app) and start typing. Delete the welcome text, jot down a thought, paste a link, or draft a letter. Come back in the same browser and pick up where you left off.
 
