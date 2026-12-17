@@ -2,13 +2,10 @@ let db
 let revision = 0
 const key = 'text'
 
-const welcome = `welcome to .TXT.
+const welcome = `one document. plain text. no bullshit.
 
-one document. plain text. no bullshit.
-
-everything saves locally. install it or export your text from the ••• menu.
-
-clearing your browser data may erase your writing.
+everything saves locally.
+more options in the ••• menu.
 
 delete this and make it yours.
 

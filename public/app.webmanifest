@@ -1,6 +1,6 @@
 {
-  "name": ".TXT",
-  "short_name": ".TXT",
+  "name": "dotTXT",
+  "short_name": "dotTXT",
   "id": "/",
   "start_url": "/",
   "scope": "/",

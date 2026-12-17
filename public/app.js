@@ -83,19 +83,22 @@ window.addEventListener('beforeunload', event => {
   }
 })
 
-function download() {
+function download(extension) {
+  const type = extension === 'md' ? 'text/markdown' : 'text/plain'
   const link = document.createElement('a')
-  link.href = URL.createObjectURL(new Blob([editor.value], { type: 'text/plain;charset=utf-8' }))
-  link.download = 'document.txt'
+  link.href = URL.createObjectURL(new Blob([editor.value], { type: type + ';charset=utf-8' }))
+  link.download = 'document.' + extension
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 60000)
 }
-backup.onclick = download
-byId('export').onclick = () => {
+backup.onclick = () => download('txt')
+function exportFile(extension) {
   panel.hidePopover()
-  download()
+  download(extension)
   editor.focus()
 }
+byId('export').onclick = () => exportFile('txt')
+byId('export-md').onclick = () => exportFile('md')
 
 function ask(title, message, importing = false) {
   byId('title').textContent = title
@@ -120,7 +123,7 @@ function ask(title, message, importing = false) {
 byId('install').onclick = async () => {
   panel.hidePopover()
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-    return ask('Install .TXT', 'You’re already using the installed app.')
+    return ask('Install dotTXT', 'You’re already using the installed app.')
   }
   if (installPrompt) {
     const prompt = installPrompt
@@ -128,7 +131,7 @@ byId('install').onclick = async () => {
     await prompt.prompt()
     return
   }
-  await ask('Install .TXT', 'On iPhone or iPad, open in Safari and choose Share → Add to Home Screen. On Mac, use Safari’s File → Add to Dock. In Chrome or Edge, look for Install in the browser menu. Installation depends on your browser.')
+  await ask('Install dotTXT', 'On iPhone or iPad, open in Safari and choose Share → Add to Home Screen. On Mac, use Safari’s File → Add to Dock. In Chrome or Edge, look for Install in the browser menu. Installation depends on your browser.')
 }
 
 byId('import').onclick = () => {
@@ -172,10 +175,28 @@ picker.onchange = async () => {
   }
 }
 
+// Keep the editor mounted so About preserves unsaved text and undo history.
+function showPage() {
+  const about = location.hash === '#about'
+  panel.hidePopover()
+  byId('document-header').hidden = editor.hidden = about
+  byId('about').hidden = !about
+  document.title = about ? 'About dotTXT' : 'dotTXT'
+  if (about) {
+    byId('about').scrollTop = 0
+    byId('about-title').focus({ preventScroll: true })
+  } else {
+    editor.focus()
+  }
+}
+
+window.addEventListener('hashchange', showPage)
+showPage()
+
 try {
   editor.value = await load()
   editor.readOnly = false
-  byId('import').disabled = byId('export').disabled = false
+  byId('import').disabled = byId('export').disabled = byId('export-md').disabled = false
   saved()
   editor.focus()
 } catch {

@@ -39,23 +39,20 @@ test('local document', async t => {
   await ready(page)
   assert.equal(await page.evaluate(() => document.activeElement.id), 'editor')
   await t.test('brand, local save indicator and file extensions', async () => {
-    assert.equal(await page.title(), '.TXT')
-    assert.equal(await page.textContent('h1'), '.TXT')
+    assert.equal(await page.title(), 'dotTXT')
+    assert.equal(await page.textContent('h1'), 'dotTXT')
     assert.ok(await page.isVisible('#notepad'))
-    assert.equal((await page.textContent('#install')).trim(), 'Install .TXT')
+    assert.equal((await page.textContent('#install')).trim(), 'Install dotTXT')
     assert.equal((await page.textContent('#export')).trim(), 'Export .txt')
     const manifest = await (await page.request.get(url + 'app.webmanifest')).json()
-    assert.equal(manifest.name, '.TXT')
-    assert.equal(manifest.short_name, '.TXT')
+    assert.equal(manifest.name, 'dotTXT')
+    assert.equal(manifest.short_name, 'dotTXT')
   })
   await t.test('first visit creates editable welcome text, clearing it survives restart', async () => {
-    const welcome = `welcome to .TXT.
+    const welcome = `one document. plain text. no bullshit.
 
-one document. plain text. no bullshit.
-
-everything saves locally. install it or export your text from the ••• menu.
-
-clearing your browser data may erase your writing.
+everything saves locally.
+more options in the ••• menu.
 
 delete this and make it yours.
 
@@ -136,6 +133,39 @@ delete this and make it yours.
       assert.equal(colors.size, 3)
     }
   })
+  await t.test('About works offline and returns to the same editor', async () => {
+    const before = await value()
+    await menu('about-link')
+    await page.waitForSelector('#about-title')
+    assert.equal(await page.title(), 'About dotTXT')
+    assert.match(await page.textContent('#about ul'), /Import and export \.txt and \.md files\./)
+    assert.equal(await page.textContent('#about-title'), 'About')
+    assert.match(await page.textContent('#about ul'), /Clearing browser data can erase your writing/)
+    const links = page.locator('#about dl a')
+    assert.deepEqual(await links.allTextContents(), ['Eric Rhodes', 'GitHub', 'GitHub Issues'])
+    assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.href)), [
+      'https://secondrealm.github.io/',
+      'https://github.com/secondrealm/dot-txt',
+      'https://github.com/secondrealm/dot-txt/issues'
+    ])
+    assert.ok(await page.isHidden('textarea'))
+    for (const colorScheme of ['light', 'dark']) {
+      await page.emulateMedia({ colorScheme })
+      const green = await page.locator('#status svg').evaluate(el => getComputedStyle(el).stroke)
+      const colors = await page.locator('.about-content .brand, .about-content a').evaluateAll(nodes => nodes.map(el => getComputedStyle(el).color))
+      assert.deepEqual(colors, [green, green, green, green])
+      assert.ok(await page.locator('#about').evaluate(el => el.scrollWidth <= el.clientWidth))
+    }
+    await page.getByRole('link', {name: 'Back to document'}).click()
+    await ready(page)
+    assert.equal(await value(), before)
+    await page.goBack()
+    await page.reload()
+    await page.waitForSelector('#about-title')
+    await page.getByRole('link', {name: 'Back to document'}).click()
+    await ready(page)
+    assert.equal(await value(), before)
+  })
   await context.setOffline(false)
 
   await t.test('safe import and portable export', async () => {
@@ -159,7 +189,7 @@ delete this and make it yours.
     assert.equal(await readFile(await (await exported).path(), 'utf8'), await value())
   })
 
-  await t.test('offline Markdown import preserves literal text and exports only .txt', async () => {
+  await t.test('offline Markdown import preserves literal text', async () => {
     await context.setOffline(true)
     const previous = await value()
     assert.equal((await page.textContent('#import')).trim(), 'Import file')
@@ -182,11 +212,30 @@ delete this and make it yours.
     await page.reload()
     await ready(page)
     assert.equal(await value(), markdown)
-    const pending = page.waitForEvent('download')
-    await menu('export')
-    const download = await pending
-    assert.equal(download.suggestedFilename(), 'document.txt')
-    assert.equal(await readFile(await download.path(), 'utf8'), markdown)
+  })
+
+  await t.test('both offline downloads preserve exact UTF-8 bytes and MIME types', async () => {
+    await page.evaluate(() => {
+      const create = URL.createObjectURL.bind(URL)
+      URL.createObjectURL = blob => {
+        window.downloadType = blob.type
+        return create(blob)
+      }
+    })
+    for (const text of [await value(), '\n  # café 🌱  \n\n\t**世界**  \n\n', 'no final newline  ', '']) {
+      await page.fill('textarea', text)
+      await ready(page)
+      for (const [extension, type] of [['txt', 'text/plain'], ['md', 'text/markdown']]) {
+        const pending = page.waitForEvent('download')
+        await page.click('#more')
+        await page.getByRole('button', { name: 'Export .' + extension, exact: true }).click()
+        const download = await pending
+        assert.equal(download.suggestedFilename(), 'document.' + extension)
+        assert.equal(await page.evaluate(() => window.downloadType), type + ';charset=utf-8')
+        assert.deepEqual(await readFile(await download.path()), Buffer.from(text, 'utf8'))
+        assert.equal(await value(), text)
+      }
+    }
     await context.setOffline(false)
   })
 
@@ -200,14 +249,14 @@ delete this and make it yours.
       }))
       await page.keyboard.press('Escape')
     }
-    const top = await page.locator('header').boundingBox()
+    const top = await page.locator('#document-header').boundingBox()
     await page.fill('textarea', 'long line\n'.repeat(200))
     await ready(page)
     assert.ok(await page.locator('textarea').evaluate(el => {
       el.scrollTop = el.scrollHeight
       return el.scrollTop > 0
     }))
-    assert.deepEqual(await page.locator('header').boundingBox(), top)
+    assert.deepEqual(await page.locator('#document-header').boundingBox(), top)
     await page.fill('textarea', '')
     await ready(page)
     await page.reload()

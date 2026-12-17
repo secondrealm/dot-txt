@@ -43,7 +43,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; s
 #status[data-display=error] .error { display: inline }
 #message {
   position: absolute;
-  inset: 50% 54px auto 94px;
+  inset: 50% 54px auto 136px;
   transform: translateY(-50%);
   font-size: 14px;
   line-height: 1.25;
@@ -56,7 +56,7 @@ svg { display: block; fill: none; stroke: currentColor; stroke-linecap: round; s
   overflow: hidden;
   clip-path: inset(50%);
 }
-button {
+button, #about-link, #about header a {
   border: none;
   color: inherit;
   background: transparent;
@@ -66,7 +66,7 @@ button {
   border-radius: 8px;
   cursor: pointer;
 }
-button:hover { background: color-mix(in srgb, currentColor 7%, transparent) }
+button:hover, #about-link:hover, #about header a:hover { background: color-mix(in srgb, currentColor 7%, transparent) }
 #more { justify-self: end; color: var(--muted); padding: 10px 12px }
 textarea {
   flex: 1;
@@ -90,8 +90,8 @@ textarea {
   box-shadow: 0 6px 30px #0001;
 }
 #panel { inset: 64px 12px auto auto; margin: 0; padding: 8px; max-height: calc(100dvh - 66px) }
-#panel button, .notice { display: flex; gap: 10px }
-#panel button { align-items: center; text-align: left; width: 100% }
+#panel :is(button, a), .notice { display: flex; gap: 10px }
+#panel :is(button, a) { align-items: center; text-align: left; width: 100% }
 #panel svg { flex: none; width: 20px; height: 20px; stroke-width: 1.7; color: var(--muted) }
 .notice { border-top: 1px solid var(--line); padding-top: 12px }
 #panel .notice svg { color: var(--caution) }
@@ -102,3 +102,22 @@ dialog::backdrop { background: #0004 }
 h2 { font-size: 18px; margin: 0 }
 form { display: flex; justify-content: flex-end; flex-wrap: wrap }
 #replace { background: var(--ink); color: var(--paper) }
+
+[hidden] { display: none !important }
+a { color: inherit; text-underline-offset: .2em }
+#about-link { text-decoration: none }
+#about { overflow: auto }
+#about header { position: sticky; top: 0; background: var(--paper) }
+#about header a { margin-left: -10px; color: var(--muted) }
+#about .brand, .about-content a { color: var(--check) }
+#about-title:focus { outline: none }
+.about-content { max-width: 640px; margin: 0 auto; padding: 24px 20px 40px; line-height: 1.55 }
+.about-content > p:first-child { color: inherit; font-size: 19px; margin: 0 }
+.about-content ul { padding: 0; list-style: none; margin: 24px 0 }
+.about-content li { margin: 14px 0; color: var(--muted) }
+.about-content strong, dt { font-weight: 600; color: var(--ink) }
+.about-content strong { display: block }
+.about-content dl { border-top: 1px solid var(--line); padding-top: 12px; margin: 0 }
+.about-content dl div { padding: 8px 0 }
+.about-content dt, .about-content dd { display: inline; margin: 0 }
+.about-content dd { white-space: nowrap }

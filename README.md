@@ -1,17 +1,18 @@
-# .TXT
+# dotTXT
 
 One plain-text document for whatever’s on your mind. Writing something down creates no obligation to sort it, return to it, or do anything about it.
 
-Open the app and type. The check means the document is saved on this device. The More (•••) button opens import, export, and installation.
+Open the app and type. The check means the document is saved on this device. The More (•••) button opens import, export, installation, and About.
 
 ## Storage and privacy
 
-**Clearing browser data may delete the entire document. Export a .txt file for a portable backup.** Keep the downloaded file somewhere you trust. There is no server copy, account recovery, or version history.
+**Clearing browser data may delete the entire document. Export a .txt or .md file for a portable backup.** Keep the downloaded file somewhere you trust. There is no server copy, account recovery, or version history.
 
 - The document belongs to a browser profile and origin. Private browsing, low disk space, browser eviction, profile removal, and some app removals can erase data. A different browser, device, port, or domain may show a blank document. Export from localhost before moving to dottxt.app.
 - Text stays in IndexedDB. There are no analytics, external fonts, remote APIs, or synchronization. The host receives ordinary requests for static files and updates. Browser extensions, keyboards, and device backups are outside the app’s control. Storage is not separately encrypted.
 - Wait for the check before closing. A crash or forced quit can lose edits still in progress. If saving fails, export before leaving. If another tab saved first, export any unsaved text and reload to read the stored copy.
-- **Import file** reads nonblank UTF-8 `.txt` and `.md` files locally and rejects NUL characters. Markdown stays plain text, with no rendering, formatting, or syntax highlighting. It normalizes line endings to LF. Cancel leaves the document intact. Confirming replaces the whole document, so export a backup first. **Export .txt** always downloads a UTF-8 `.txt` file containing the current editor contents, including any unsaved edits.
+- **Import file** reads nonblank UTF-8 `.txt` and `.md` files locally and rejects NUL characters. Markdown stays plain text, with no rendering, formatting, or syntax highlighting. It normalizes line endings to LF. Cancel leaves the document intact. Confirming replaces the whole document, so export a backup first.
+- **Export .txt** downloads `document.txt` as `text/plain`. **Export .md** downloads `document.md` as `text/markdown`. Both save the current editor text as UTF-8, preserving whitespace, line breaks, and unsaved edits. The backup option before import still uses `.txt`.
 
 ## Architecture
 
@@ -40,6 +41,6 @@ Keep [secondrealm/dot-txt](https://github.com/secondrealm/dot-txt) private. Run 
 
 ## Icons
 
-Run `node icons.js` to regenerate the centered, bold monospaced .TXT wordmark. The adaptive SVG favicon inverts in dark mode. PNG and ICO favicons cover 16, 32 and 48 px, Apple touch icons cover 152, 167 and 180 px, and standard and maskable installation icons cover 192 and 512 px. The header retains its separate notepad save indicator.
+Run `node icons.js` to regenerate the centered, bold monospaced .TXT icon. The adaptive SVG favicon inverts in dark mode. PNG and ICO favicons cover 16, 32 and 48 px, Apple touch icons cover 152, 167 and 180 px, and standard and maskable installation icons cover 192 and 512 px. The header retains its separate notepad save indicator.
 
-New documents start with editable .TXT welcome text. Existing documents, including empty ones and previous welcome messages, are never rewritten during an update.
+New documents start with editable dotTXT welcome text. Existing documents, including empty ones and previous welcome messages, are never rewritten during an update.
