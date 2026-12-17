@@ -1,6 +1,7 @@
-const cacheName = 'dot-txt-v14'
+const cacheName = 'dot-txt-v16'
 const assets = ['/', '/style.css', '/app.js', '/store.js', '/app.webmanifest',
-  '/notepad.svg', '/16.png', '/32.png', '/maskable-192.png', '/maskable-512.png',
+  '/favicon.ico', '/48.png', '/152.png', '/167.png',
+  '/favicon.svg', '/16.png', '/32.png', '/maskable-192.png', '/maskable-512.png',
   '/180.png', '/192.png', '/512.png']
 
 self.addEventListener('install', event => {

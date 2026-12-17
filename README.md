@@ -1,4 +1,4 @@
-# .txt
+# .TXT
 
 One plain-text document for whatever’s on your mind. Writing something down creates no obligation to sort it, return to it, or do anything about it.
 
@@ -36,12 +36,10 @@ For device review, use a secure origin. On iPhone or iPad use Safari’s Share m
 
 ## Deployment
 
-Keep [secondrealm/dot-txt](https://github.com/secondrealm/dot-txt) private. Wait for explicit prototype approval before connecting Vercel or publishing.
-
-1. Import the private repository in Vercel. Choose Other, no build command, and public as the output directory. No environment variables or backend are needed.
-2. Review the preview on desktop and mobile. Each preview origin has separate storage. Use sample text.
-3. After production approval, use main as the production branch, add dottxt.app in Domains, apply the DNS records Vercel provides and verify HTTPS. Check installation and offline relaunch at [dottxt.app](https://dottxt.app).
+Keep [secondrealm/dot-txt](https://github.com/secondrealm/dot-txt) private. Run `npm test` before releasing. Vercel serves the static files in `public` with the Other preset, no build step and no environment variables. The production branch is `main`. Verify HTTPS, installation and offline relaunch at [dottxt.app](https://dottxt.app). Localhost and preview origins have separate storage.
 
 ## Icons
 
-The green check means saved locally, gray lines mean saving, and a red exclamation mark indicates an error. The status region announces failures and longer saves. Run `node icons.js` to regenerate the standalone SVG, 16 and 32 px favicons, 180 px Apple touch icon, and 192 and 512 px standard and maskable icons from the header outline.
+Run `node icons.js` to regenerate the centered, bold monospaced .TXT wordmark. The adaptive SVG favicon inverts in dark mode. PNG and ICO favicons cover 16, 32 and 48 px, Apple touch icons cover 152, 167 and 180 px, and standard and maskable installation icons cover 192 and 512 px. The header retains its separate notepad save indicator.
+
+New documents start with editable .TXT welcome text. Existing documents, including empty ones and previous welcome messages, are never rewritten during an update.

@@ -120,7 +120,7 @@ function ask(title, message, importing = false) {
 byId('install').onclick = async () => {
   panel.hidePopover()
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-    return ask('Install .txt', 'You’re already using the installed app.')
+    return ask('Install .TXT', 'You’re already using the installed app.')
   }
   if (installPrompt) {
     const prompt = installPrompt
@@ -128,7 +128,7 @@ byId('install').onclick = async () => {
     await prompt.prompt()
     return
   }
-  await ask('Install .txt', 'On iPhone or iPad, open in Safari and choose Share → Add to Home Screen. On Mac, use Safari’s File → Add to Dock. In Chrome or Edge, look for Install in the browser menu. Installation depends on your browser.')
+  await ask('Install .TXT', 'On iPhone or iPad, open in Safari and choose Share → Add to Home Screen. On Mac, use Safari’s File → Add to Dock. In Chrome or Edge, look for Install in the browser menu. Installation depends on your browser.')
 }
 
 byId('import').onclick = () => {

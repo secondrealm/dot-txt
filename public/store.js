@@ -2,19 +2,15 @@ let db
 let revision = 0
 const key = 'text'
 
-const welcome = `welcome to .txt.
+const welcome = `welcome to .TXT.
 
-a dead-simple notepad at dottxt.app.
+one document. plain text. no bullshit.
 
-one document. plain text. no accounts, no cloud, no bullshit.
+everything saves locally. install it or export your text from the ••• menu.
 
-everything you write is automatically saved on your device.
+clearing your browser data may erase your writing.
 
-.txt is a progressive web app (PWA). use it in your browser or install it from the ••• menu. no app store necessary.
-
-clearing your browser data may delete your writing. export a copy every now and then.
-
-anyway, delete this text and make it yours.
+delete this and make it yours.
 
 — eric`
 

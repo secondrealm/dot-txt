@@ -38,20 +38,26 @@ test('local document', async t => {
   await page.goto(url)
   await ready(page)
   assert.equal(await page.evaluate(() => document.activeElement.id), 'editor')
+  await t.test('brand, local save indicator and file extensions', async () => {
+    assert.equal(await page.title(), '.TXT')
+    assert.equal(await page.textContent('h1'), '.TXT')
+    assert.ok(await page.isVisible('#notepad'))
+    assert.equal((await page.textContent('#install')).trim(), 'Install .TXT')
+    assert.equal((await page.textContent('#export')).trim(), 'Export .txt')
+    const manifest = await (await page.request.get(url + 'app.webmanifest')).json()
+    assert.equal(manifest.name, '.TXT')
+    assert.equal(manifest.short_name, '.TXT')
+  })
   await t.test('first visit creates editable welcome text, clearing it survives restart', async () => {
-    const welcome = `welcome to .txt.
+    const welcome = `welcome to .TXT.
 
-a dead-simple notepad at dottxt.app.
+one document. plain text. no bullshit.
 
-one document. plain text. no accounts, no cloud, no bullshit.
+everything saves locally. install it or export your text from the ••• menu.
 
-everything you write is automatically saved on your device.
+clearing your browser data may erase your writing.
 
-.txt is a progressive web app (PWA). use it in your browser or install it from the ••• menu. no app store necessary.
-
-clearing your browser data may delete your writing. export a copy every now and then.
-
-anyway, delete this text and make it yours.
+delete this and make it yours.
 
 — eric`
     assert.equal(await value(), welcome)
@@ -101,18 +107,18 @@ anyway, delete this text and make it yours.
   await t.test('offline icons and stable save states', async () => {
     const sizes = await page.evaluate(async () => {
       const results = []
-      for (const name of ['16', '32', '180', '192', '512', 'maskable-192', 'maskable-512']) {
+      for (const name of ['16', '32', '48', '152', '167', '180', '192', '512', 'maskable-192', 'maskable-512']) {
         const icon = new Image()
         icon.src = '/' + name + '.png'
         await icon.decode()
         results.push([icon.naturalWidth, icon.naturalHeight])
       }
       const svg = new Image()
-      svg.src = '/notepad.svg'
+      svg.src = '/favicon.svg'
       await svg.decode()
       return results
     })
-    assert.deepEqual(sizes, [16, 32, 180, 192, 512, 192, 512].map(n => [n, n]))
+    assert.deepEqual(sizes, [16, 32, 48, 152, 167, 180, 192, 512, 192, 512].map(n => [n, n]))
     await page.setViewportSize({ width: 320, height: 600 })
     const bounds = () => page.evaluate(() =>
       ['#status svg', 'h1', '#more', 'textarea'].map(selector =>
