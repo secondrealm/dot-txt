@@ -41,27 +41,15 @@ test('local document', async t => {
   await t.test('first visit creates editable welcome text, clearing it survives restart', async () => {
     const welcome = `welcome to .txt.
 
-
-
 i wanted a dead-simple place to put whatever was on my mind without turning every thought into something i had to do.
-
-
 
 so i built one.
 
-
-
 no folders. no formatting. no accounts. no cloud. just one plain-text document that saves automatically on your device and works offline.
-
-
 
 clearing your browser data may delete your writing, so export a copy every now and then if it matters to you.
 
-
-
 delete this text and make it yours.
-
-
 
 — eric`
     assert.equal(await value(), welcome)

@@ -10,7 +10,7 @@ const welcome = [
   'clearing your browser data may delete your writing, so export a copy every now and then if it matters to you.',
   'delete this text and make it yours.',
   '— eric'
-].join('\n\n\n\n')
+].join('\n\n')
 
 export async function load() {
   db = await new Promise((resolve, reject) => {
