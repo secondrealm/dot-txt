@@ -59,6 +59,13 @@ delete this and make it yours.
 
 — eric`
     assert.equal(await value(), welcome)
+    await page.fill('textarea', 'private document fixture 9d275b')
+    await ready(page)
+    for (const path of ['', 'about.md', 'llms.txt', 'sitemap.xml', 'robots.txt']) {
+      const response = await page.request.get(url + path)
+      assert.equal(response.status(), 200)
+      assert.doesNotMatch(await response.text(), /private document fixture 9d275b/)
+    }
     await page.fill('textarea', 'my edit')
     await ready(page)
     await page.reload()
@@ -445,4 +452,42 @@ delete this and make it yours.
     await ready(other)
     assert.equal(await other.inputValue('textarea'), 'newer')
   })
+})
+
+test('public documentation and access rules', async t => {
+  const server = serve(0)
+  t.after(() => server.close())
+  await once(server, 'listening')
+  const base = 'http://127.0.0.1:' + server.address().port + '/'
+  const files = { '': 'text/html', 'app.js': 'text/javascript', 'robots.txt': 'text/plain',
+    'llms.txt': 'text/plain', 'about.md': 'text/markdown', 'sitemap.xml': 'application/xml' }
+  const bodies = {}
+  for (const [path, type] of Object.entries(files)) {
+    for (const method of ['GET', 'HEAD']) {
+      const response = await fetch(base + path, { method })
+      assert.equal(response.status, 200)
+      assert.equal(response.headers.get('content-type').split(';')[0], type)
+      if (method === 'GET') bodies[path] = await response.text()
+      const blocked = await fetch(base + path, { method, headers: { 'User-Agent': 'Mozilla/5.0 Claude-Agent/1.0' } })
+      assert.equal(blocked.status, 403)
+      assert.equal(blocked.headers.get('cache-control'), 'private, no-store')
+    }
+  }
+  const html = bodies['']
+  const project = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  assert.equal(project['@id'], 'https://dottxt.app/#project')
+  assert.equal(project.creator['@id'], 'https://www.secondrealm.com/#eric-rhodes')
+  assert.ok(html.includes('rel="canonical" href="' + project.url + '"'))
+  assert.ok(html.includes('name="description" content="' + project.description + '"'))
+  assert.ok(html.includes('rel="alternate" href="/about.md" type="text/markdown"'))
+  assert.ok(html.includes('rel="describedby" href="/llms.txt"'))
+  assert.ok(bodies['llms.txt'].includes(project.url + 'about.md'))
+  assert.ok(bodies['sitemap.xml'].includes('<loc>' + project.url + '</loc>'))
+  assert.ok(bodies['about.md'].includes('Clearing browser data can erase your writing.'))
+  assert.ok(bodies['about.md'].includes(project.creator.name))
+  const robots = bodies['robots.txt']
+  assert.equal(robots.match(/User-agent: Claude/g).length, 3)
+  assert.ok(robots.includes('User-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nDisallow: /'))
+  assert.ok(robots.includes('Sitemap: ' + project.url + 'sitemap.xml'))
+  assert.equal((await fetch(base + 'missing.md')).status, 404)
 })

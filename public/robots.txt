@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Disallow: /
+
+Sitemap: https://dottxt.app/sitemap.xml

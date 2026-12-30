@@ -1,0 +1,18 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "routes": [
+    {
+      "src": "/.*",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*Claude-Agent.*" }],
+      "status": 403,
+      "headers": { "Cache-Control": "private, no-store" }
+    },
+    {
+      "src": "/about[.]md",
+      "headers": { "Content-Type": "text/markdown; charset=utf-8" },
+      "continue": true
+    },
+    { "handle": "filesystem" }
+  ]
+}

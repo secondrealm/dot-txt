@@ -1,6 +1,14 @@
 # Maintaining dotTXT
 
-The app is a static site in `public/` with no build step or runtime dependencies. A native textarea handles editing and scrolling. CSS follows the system appearance.
+The app is a static site in `public/` with no runtime dependencies. A native textarea handles editing and scrolling. CSS follows the system appearance.
+
+## Public documentation
+
+Run `npm run build` after changing the About panel or JSON-LD in `public/index.html`.
+This regenerates `public/about.md` and `public/llms.txt` from static source only.
+Both files are ignored by Git. The dev server and test command build them on startup.
+Keep the WebApplication record aligned with https://www.secondrealm.com/projects.jsonld.
+The local server mirrors the Claude-Agent rule. Verify Vercel routing separately after release.
 
 ## Protect the document
 
@@ -22,5 +30,5 @@ The host receives requests for static files and updates. The app uses no analyti
 ## Test and deploy
 
 1. Follow the [local setup](README.md#run-locally) and run `npm test`. Playwright uses a temporary Chrome profile and a separate port. Tests cover offline restarts, editing, file transfers, conflicting tabs, responsive layouts, themes, installation, and launch.
-2. Vercel publishes `public/` from `main` using the Other preset, with no build command or environment variables.
+2. Vercel publishes `public/` from `main` after running `npm run build` as configured in `vercel.json`.
 3. Check [dottxt.app](https://dottxt.app) over HTTPS in a fresh test profile. Install from Safari on iOS or Chrome on Android. Reopen offline, type, close, reopen, and compare an export with the original text. Check the keyboard, scrolling, and both system themes.
